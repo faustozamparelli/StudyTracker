@@ -141,7 +141,7 @@ def main():
     start_p = subparsers.add_parser("start", help="Start a study session")
     start_p.add_argument("topic", nargs="?", default="", help="Topic label")
 
-    subparsers.add_parser("end", help="End the last session")
+    subparsers.add_parser("stop", help="End the last session")
     subparsers.add_parser("pause", help="Pause current session")
     subparsers.add_parser("unpause", help="Unpause session")
     subparsers.add_parser("report", help="Show last 5 sessions with durations")
@@ -149,7 +149,7 @@ def main():
     args = parser.parse_args()
     if args.command == "start":
         start_session(args.topic)
-    elif args.command == "end":
+    elif args.command == "stop":
         end_session()
     elif args.command == "pause":
         pause_session()
